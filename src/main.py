@@ -6,9 +6,7 @@ import os
 from datetime import datetime
 import subprocess
 
-# =========================
-# Helper functions
-# =========================
+
 
 def euclidean(p1, p2):
     return math.dist(p1, p2)
@@ -22,18 +20,13 @@ def eye_aspect_ratio(eye):
 def mouth_aspect_ratio(top, bottom):
     return euclidean(top, bottom)
 
-# =========================
-# Config / Thresholds
-# =========================
 
 EYE_THRESH = 0.25
 EYE_TIME_THRESH = 5
 MOUTH_THRESH = 25
 YAWN_TIME_THRESH = 2
 
-# =========================
-# MediaPipe Setup
-# =========================
+
 
 mp_face_mesh = mp.solutions.face_mesh
 face_mesh = mp_face_mesh.FaceMesh(
@@ -45,16 +38,12 @@ face_mesh = mp_face_mesh.FaceMesh(
 
 mp_draw = mp.solutions.drawing_utils
 
-# =========================
-# Timers
-# =========================
+
 
 eye_close_start = None
 yawn_start = None
 
-# =========================
-# Camera (STABILIZED)
-# =========================
+
 
 cap = cv2.VideoCapture(0)
 
@@ -66,9 +55,7 @@ if not cap.isOpened():
 
 print("[INFO] Drowsiness detection started...")
 
-# =========================
-# Recording Setup
-# =========================
+
 
 if not os.path.exists("recordings"):
     os.makedirs("recordings")
@@ -80,9 +67,7 @@ RECORD_DURATION = 20
 out = None
 filename = None
 
-# =========================
-# Main Loop
-# =========================
+
 
 while True:
     ret, frame = cap.read()
