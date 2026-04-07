@@ -1,0 +1,8 @@
+detect_env/
+venv/
+__pycache__/
+*.pyc
+*.h5
+*.mp4
+dataset/
+.env
